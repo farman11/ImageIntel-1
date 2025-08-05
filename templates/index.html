@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Google Ads - Left Side (XL screens only) -->
+<div class="fixed left-4 top-1/2 transform -translate-y-1/2 z-40 hidden xl:block">
+    <div class="w-40 h-96 bg-white/10 dark:bg-gray-800/10 backdrop-blur-md rounded-lg border border-white/20 dark:border-gray-700/20 p-4 text-center">
+        <div class="h-full flex flex-col justify-center items-center space-y-4">
+            <div class="w-full h-8 bg-gradient-to-r from-teal-400 to-teal-600 rounded opacity-20"></div>
+            <div class="text-xs text-gray-600 dark:text-gray-400 font-medium">Advertisement</div>
+            <div class="w-full h-32 bg-gradient-to-b from-teal-400/10 to-teal-600/10 rounded border border-teal-500/20"></div>
+            <div class="w-full h-8 bg-gradient-to-r from-teal-400 to-teal-600 rounded opacity-20"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Google Ads - Right Side (XL screens only) -->
+<div class="fixed right-4 top-1/2 transform -translate-y-1/2 z-40 hidden xl:block">
+    <div class="w-40 h-96 bg-white/10 dark:bg-gray-800/10 backdrop-blur-md rounded-lg border border-white/20 dark:border-gray-700/20 p-4 text-center">
+        <div class="h-full flex flex-col justify-center items-center space-y-4">
+            <div class="w-full h-8 bg-gradient-to-r from-teal-400 to-teal-600 rounded opacity-20"></div>
+            <div class="text-xs text-gray-600 dark:text-gray-400 font-medium">Advertisement</div>
+            <div class="w-full h-32 bg-gradient-to-b from-teal-400/10 to-teal-600/10 rounded border border-teal-500/20"></div>
+            <div class="w-full h-8 bg-gradient-to-r from-teal-400 to-teal-600 rounded opacity-20"></div>
+        </div>
+    </div>
+</div>
+
+<div class="min-h-screen flex flex-col xl:px-48">
+    <!-- Hero Section -->
+    <section class="flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="animate-fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 bg-clip-text text-transparent">
+                        AI Detection
+                    </span>
+                    <br>
+                    <span class="text-gray-900 dark:text-gray-100">Made Simple</span>
+                </h1>
+                
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                    Upload any image and discover if it's AI-generated or authentic using our advanced deep learning algorithms with <strong>96.8% accuracy</strong>
+                </p>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 p-8 mb-8 animate-slide-up">
+                <div id="upload-area" class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-8 text-center hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-pointer">
+                    <div id="upload-content">
+                        <i data-lucide="cloud-upload" class="w-16 h-16 mx-auto mb-4 text-gray-400 dark:text-gray-500"></i>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Upload Your Image</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Drag and drop or click to select</p>
+                        <button id="select-file-btn" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all transform hover:scale-105">
+                            Select Image
+                        </button>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
+                            Supports: PNG, JPG, JPEG, GIF, BMP, WebP (Max 16MB)
+                        </p>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    <div id="image-preview" class="hidden">
+                        <img id="preview-image" class="max-w-full max-h-64 mx-auto rounded-lg mb-4" alt="Preview">
+                        <div class="flex justify-center space-x-4">
+                            <button id="analyze-btn" class="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white px-8 py-3 rounded-lg font-medium transition-all transform hover:scale-105 flex items-center space-x-2">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                                <span>Analyze Image</span>
+                            </button>
+                            <button id="remove-image-btn" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-all">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div id="loading-state" class="hidden">
+                        <div class="animate-spin w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">Analyzing Image...</h3>
+                        <p class="text-gray-600 dark:text-gray-400">This may take a few seconds</p>
+                    </div>
+                </div>
+                <input type="file" id="file-input" accept="image/*" class="hidden">
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl border border-gray-200/50 dark:border-gray-700/50 p-8 animate-fade-in">
+                <!-- Classification Result -->
+                <div class="text-center mb-8">
+                    <div id="result-badge" class="inline-flex items-center space-x-2 px-6 py-3 rounded-full text-lg font-semibold mb-4">
+                        <i id="result-icon" class="w-6 h-6"></i>
+                        <span id="result-text"></span>
+                    </div>
+                    
+                    <!-- Confidence Score -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Confidence Score</span>
+                            <span id="confidence-percentage" class="text-sm font-medium text-gray-900 dark:text-gray-100"></span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                            <div id="confidence-bar" class="h-3 rounded-full transition-all duration-1000 ease-out"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analysis Details -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <!-- Indicators -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                            <i data-lucide="microscope" class="w-5 h-5 mr-2"></i>
+                            Detection Indicators
+                        </h4>
+                        <div id="indicators-list" class="space-y-2"></div>
+                    </div>
+                    
+                    <!-- Technical Details -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 mr-2"></i>
+                            Technical Details
+                        </h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600 dark:text-gray-400">File Name:</span>
+                                <span id="file-name" class="text-gray-900 dark:text-gray-100 font-medium"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600 dark:text-gray-400">Image Size:</span>
+                                <span id="image-size" class="text-gray-900 dark:text-gray-100 font-medium"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600 dark:text-gray-400">File Size:</span>
+                                <span id="file-size" class="text-gray-900 dark:text-gray-100 font-medium"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600 dark:text-gray-400">Processing Time:</span>
+                                <span id="processing-time" class="text-gray-900 dark:text-gray-100 font-medium"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button id="download-report-btn" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all transform hover:scale-105 flex items-center space-x-2">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span>Download Report</span>
+                    </button>
+                    <button id="analyze-another-btn" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-medium transition-all flex items-center space-x-2">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                        <span>Analyze Another</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid md:grid-cols-3 gap-6 mt-16">
+                <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-md rounded-xl p-6 border border-gray-200/50 dark:border-gray-700/50 animate-fade-in">
+                    <i data-lucide="shield" class="w-12 h-12 text-blue-600 mb-4 mx-auto"></i>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Advanced Detection</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Our AI uses deep learning and computer vision to detect AI-generated images with industry-leading accuracy.</p>
+                </div>
+                
+                <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-md rounded-xl p-6 border border-gray-200/50 dark:border-gray-700/50 animate-fade-in" style="animation-delay: 0.1s">
+                    <i data-lucide="zap" class="w-12 h-12 text-purple-600 mb-4 mx-auto"></i>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Instant Results</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Get detailed analysis results in seconds with confidence scores and detection indicators.</p>
+                </div>
+                
+                <div class="bg-white/60 dark:bg-gray-800/60 backdrop-blur-md rounded-xl p-6 border border-gray-200/50 dark:border-gray-700/50 animate-fade-in" style="animation-delay: 0.2s">
+                    <i data-lucide="eye" class="w-12 h-12 text-teal-600 mb-4 mx-auto"></i>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Privacy Focused</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Your images are processed securely and never stored on our servers. Complete privacy guaranteed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Ad Modal -->
+<div id="ad-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white dark:bg-gray-900 rounded-lg w-full max-w-lg mx-auto mt-20 overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="zap" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+                    Analyzing Your Image...
+                </h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                    While we process your image, discover our premium features
+                </p>
+            </div>
+            
+            <div class="space-y-4 mb-6">
+                <div class="flex items-center space-x-3 p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20">
+                    <i data-lucide="trending-up" class="w-5 h-5 text-blue-600"></i>
+                    <span class="text-sm text-gray-700 dark:text-gray-300">Batch processing for multiple images</span>
+                </div>
+                <div class="flex items-center space-x-3 p-3 rounded-lg bg-purple-50 dark:bg-purple-900/20">
+                    <i data-lucide="cpu" class="w-5 h-5 text-purple-600"></i>
+                    <span class="text-sm text-gray-700 dark:text-gray-300">API access for developers</span>
+                </div>
+                <div class="flex items-center space-x-3 p-3 rounded-lg bg-teal-50 dark:bg-teal-900/20">
+                    <i data-lucide="clock" class="w-5 h-5 text-teal-600"></i>
+                    <span class="text-sm text-gray-700 dark:text-gray-300">Priority processing & support</span>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <div class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
+                    Analysis will complete in <span id="countdown">8</span> seconds
+                </div>
+                <button class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2 rounded-lg font-medium transition-all">
+                    Upgrade to Premium
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Download Ad Modal -->
+<div id="download-ad-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white dark:bg-gray-900 rounded-lg w-full max-w-lg mx-auto mt-20 overflow-hidden border border-gray-200 dark:border-gray-700">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">Download Professional Report</h3>
+                <button id="close-download-modal" class="p-1 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-gray-500"></i>
+                </button>
+            </div>
+            
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-br from-teal-600 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="download" class="w-8 h-8 text-white"></i>
+                </div>
+                <p class="text-gray-600 dark:text-gray-400 mb-4">
+                    Generate a comprehensive PDF report with detailed analysis, technical specifications, and professional formatting.
+                </p>
+            </div>
+            
+            <div class="flex space-x-3">
+                <button id="generate-report-btn" class="flex-1 bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-all">
+                    Generate Report
+                </button>
+                <button id="cancel-download" class="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/home.js"></script>
+{% endblock %}

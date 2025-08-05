@@ -322,7 +322,7 @@ class EnhancedAIImageDetector:
         except Exception:
             return {}
     
-    def classify_image(self, image_buffer):
+    def detect_ai_image(self, image_buffer):
         """Enhanced classification using both deep learning and traditional methods"""
         try:
             # Deep learning analysis (primary method if available)
