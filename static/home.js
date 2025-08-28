@@ -224,15 +224,30 @@ document.addEventListener('DOMContentLoaded', () => {
         result.indicators.forEach(indicator => {
             const indicatorElement = document.createElement('div');
             indicatorElement.className = `flex items-center justify-between p-3 rounded-lg ${getIndicatorColor(indicator.strength)}`;
-            indicatorElement.innerHTML = `
-                <div class="flex items-center space-x-2">
-                    <i data-lucide="${getIndicatorIcon(indicator.strength)}" class="w-4 h-4"></i>
-                    <span class="text-sm font-medium">${indicator.name}</span>
-                </div>
-                <span class="text-xs px-2 py-1 rounded-full bg-white/50 dark:bg-gray-800/50">
-                    ${indicator.strength}
-                </span>
-            `;
+            // Create main container div
+            const mainDiv = document.createElement('div');
+            mainDiv.className = 'flex items-center space-x-2';
+            
+            // Create icon
+            const icon = document.createElement('i');
+            icon.setAttribute('data-lucide', getIndicatorIcon(indicator.strength));
+            icon.className = 'w-4 h-4';
+            
+            // Create name span
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'text-sm font-medium';
+            nameSpan.textContent = indicator.name;
+            
+            // Create strength span
+            const strengthSpan = document.createElement('span');
+            strengthSpan.className = 'text-xs px-2 py-1 rounded-full bg-white/50 dark:bg-gray-800/50';
+            strengthSpan.textContent = indicator.strength;
+            
+            // Assemble the DOM structure
+            mainDiv.appendChild(icon);
+            mainDiv.appendChild(nameSpan);
+            indicatorElement.appendChild(mainDiv);
+            indicatorElement.appendChild(strengthSpan);
             indicatorsList.appendChild(indicatorElement);
         });
         
