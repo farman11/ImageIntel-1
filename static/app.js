@@ -69,12 +69,21 @@ function showToast(message, type = 'info') {
     
     toast.className += ` ${typeColors[type] || typeColors.info}`;
     
-    toast.innerHTML = `
-        <div class="flex items-center space-x-3">
-            <i data-lucide="${typeIcons[type] || typeIcons.info}" class="w-5 h-5 flex-shrink-0"></i>
-            <span class="text-sm font-medium text-gray-900 dark:text-gray-100">${message}</span>
-        </div>
-    `;
+    // Create elements safely to prevent XSS
+    const container = document.createElement('div');
+    container.className = 'flex items-center space-x-3';
+    
+    const icon = document.createElement('i');
+    icon.setAttribute('data-lucide', typeIcons[type] || typeIcons.info);
+    icon.className = 'w-5 h-5 flex-shrink-0';
+    
+    const messageSpan = document.createElement('span');
+    messageSpan.className = 'text-sm font-medium text-gray-900 dark:text-gray-100';
+    messageSpan.textContent = message; // Safe: only sets text content, no HTML parsing
+    
+    container.appendChild(icon);
+    container.appendChild(messageSpan);
+    toast.appendChild(container);
     
     // Initialize Lucide icons for the toast
     setTimeout(() => {
